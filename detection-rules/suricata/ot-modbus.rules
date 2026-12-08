@@ -1,0 +1,9 @@
+# OT Security Handbook v1.2 - educational Suricata rules (Modbus/TCP)
+# Target data: pcaps/synthetic/water_plant_modbus_synthetic.pcap (SYNTHETIC capture)
+# Allowlisted Modbus clients in the scenario: HMI 10.10.20.10, EWS 10.10.20.30; dosing PLC 10.10.10.11
+# Tested with Suricata 7.0.3 (see detection-rules/README.md). SIDs are in the local-use range 1000000-1999999.
+# Educational examples only: adapt addresses, ports and allowlists before any use, and test in a lab first.
+alert modbus ![10.10.20.10,10.10.20.30] any -> 10.10.10.11 502 (msg:"OT-EDU Modbus write from non-allowlisted host to dosing PLC"; modbus: access write; classtype:policy-violation; sid:1900001; rev:1;)
+alert modbus any any -> 10.10.10.11 502 (msg:"OT-EDU Modbus Write Single Register (FC6) to dosing PLC - verify against approved change"; modbus: function 6; classtype:attempted-admin; sid:1900002; rev:1;)
+alert modbus ![10.10.20.10,10.10.20.30] any -> any 502 (msg:"OT-EDU Modbus Read Device Identification (FC43/MEI14) from non-allowlisted host"; modbus: function 43; classtype:attempted-recon; sid:1900003; rev:1;)
+alert tcp ![10.10.20.10,10.10.20.30] any -> 10.10.10.11 502 (msg:"OT-EDU New TCP session to dosing PLC from unexpected host"; flow:to_server; flags:S; classtype:policy-violation; sid:1900004; rev:1;)

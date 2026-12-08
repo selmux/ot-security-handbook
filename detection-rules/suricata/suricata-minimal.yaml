@@ -1,0 +1,15 @@
+%YAML 1.1
+---
+default-rule-path: .
+rule-files: [ot-modbus.rules]
+classification-file: /etc/suricata/classification.config
+reference-config-file: /etc/suricata/reference.config
+app-layer:
+  protocols:
+    modbus:
+      enabled: yes
+      detection-ports:
+        dp: 502
+outputs:
+  - fast: {enabled: yes, filename: fast.log}
+  - eve-log: {enabled: yes, filetype: regular, filename: eve.json, types: [alert]}

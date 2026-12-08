@@ -1,0 +1,3 @@
+asset_name,role,ip_address,mac_address,vendor_model,firmware_version,protocols_ports,purdue_level,zone,criticality,owner,evidence_source,confidence,notes
+PLC-Dosing,Chemical dosing controller,10.10.10.11,,<vendor/model>,<version>,Modbus/TCP 502 (server),Level 1,Control,Very high,Operations,PCAP + engineering drawing,High,Accepts writes without authentication
+HMI-01,Operator HMI / SCADA polling,10.10.20.10,,<vendor/model>,<version>,Modbus/TCP client,Level 2,Supervisory,High,Operations,PCAP,High,Only allowlisted writer in baseline

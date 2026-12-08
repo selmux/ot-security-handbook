@@ -1,0 +1,5 @@
+# Tested versions (2026-12-08)
+scapy==2.8.0
+# Optional analysis tools (install from your OS packages, not pip):
+#   Wireshark / TShark 4.2.x
+#   Suricata 7.0.x
